@@ -1,0 +1,6 @@
+/* Port de src/app/public/components/footer/footer.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-pub-footer] / [_nghost-pub-footer] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+.text-color[_ngcontent-pub-footer] {
+    color:#003556
+}

@@ -1,0 +1,71 @@
+/* Règles limitées aux pages /chapitre4 (préfixe .chapitre4-racine) pour ne pas affecter l'interface E-doctorat. */
+.chapitre4-racine {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f2a29;
+  background: #f4f8f7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.chapitre4-racine, .chapitre4-racine * {
+  box-sizing: border-box;
+}
+
+.chapitre4-racine {
+  margin: 0;
+}
+
+.chapitre4-racine a {
+  color: #2c5f5d;
+}
+
+.chapitre4-racine button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Application du cours (L’arbre de rendu), affichée sur / ---------- */
+.chapitre4-racine .appli-cours {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 28px 32px;
+  background: #ffffff;
+  border: 1px solid #cadedb;
+  border-radius: 14px;
+}
+
+.chapitre4-racine .appli-cours button {
+  background: #2c5f5d;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.chapitre4-racine .appli-cours button:hover {
+  background: #3f8a85;
+}
+
+/* Styles des composants FancyText et Copyright (utilisés sur / et sur /exemples) */
+.chapitre4-racine .fancy {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #2c5f5d;
+}
+
+.chapitre4-racine .title {
+  font-size: 26px;
+  margin: 0 0 8px;
+}
+
+.chapitre4-racine .cursive {
+  font-style: italic;
+  font-weight: 400;
+  margin: 6px 0 12px;
+}
+
+.chapitre4-racine .small {
+  font-size: 12px;
+  color: #657a78;
+}

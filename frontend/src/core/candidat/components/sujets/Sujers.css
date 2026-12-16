@@ -1,0 +1,7 @@
+/* Port de src/app/core/candidat/components/sujets/sujers.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-cand-sujers] / [_nghost-cand-sujers] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+.crs[_ngcontent-cand-sujers] {
+   cursor: pointer;
+   
+}

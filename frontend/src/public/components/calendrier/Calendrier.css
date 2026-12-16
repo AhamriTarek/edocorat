@@ -1,0 +1,12 @@
+/* Port de src/app/public/components/calendrier/calendrier.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-pub-calendrier] / [_nghost-pub-calendrier] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+.calendar-text[_ngcontent-pub-calendrier] {
+   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; 
+   font-weight: 300;
+
+}
+
+.text-color[_ngcontent-pub-calendrier] {
+   color: #003556 !important
+}

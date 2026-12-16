@@ -1,0 +1,7 @@
+/* Port de src/app/core/candidat/components/postuler/postuler.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-cand-postuler] / [_nghost-cand-postuler] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+*[_ngcontent-cand-postuler] {
+    padding: 0;
+    margin: 0;
+}

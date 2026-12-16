@@ -1,0 +1,7 @@
+/* Port de src/app/public/components/formations/formations.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-pub-formations] / [_nghost-pub-formations] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+.text-color[_ngcontent-pub-formations] {
+    color:#003556 !important;
+}
+

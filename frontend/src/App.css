@@ -1,0 +1,269 @@
+/* Règles limitées aux pages /chapitre4 (préfixe .chapitre4-racine) pour ne pas affecter l'interface E-doctorat. */
+/* ---------- Mise en page de la page des exemples ---------- */
+.chapitre4-racine .page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.chapitre4-racine .bandeau {
+  background: #2c5f5d;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.chapitre4-racine .bandeau h1 {
+  margin: 4px 0 6px;
+  font-size: 28px;
+}
+
+.chapitre4-racine .bandeau p {
+  margin: 0;
+  color: #d6ebe8;
+}
+
+.chapitre4-racine .bandeau-sur {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.chapitre4-racine .sommaire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.chapitre4-racine .sommaire a {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.chapitre4-racine .sommaire a:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.chapitre4-racine .exemple {
+  background: #ffffff;
+  border: 1px solid #cadedb;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  scroll-margin-top: 16px;
+}
+
+.chapitre4-racine .exemple-entete {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  background: #eaf4f3;
+  border-bottom: 1px solid #cadedb;
+}
+
+.chapitre4-racine .exemple-entete h2 {
+  margin: 0;
+  font-size: 19px;
+  color: #2c5f5d;
+}
+
+.chapitre4-racine .exemple-numero {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #2c5f5d;
+  color: #ffffff;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.chapitre4-racine .exemple-notion {
+  margin: 4px 0 0;
+  color: #4a5e5c;
+  font-size: 14px;
+}
+
+.chapitre4-racine .exemple-rendu {
+  padding: 18px 22px;
+}
+
+.chapitre4-racine .exemple-rendu h1 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.chapitre4-racine .exemple-fichiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 20px;
+  border-top: 1px dashed #cadedb;
+  background: #f6fafa;
+}
+
+.chapitre4-racine .exemple-fichiers code {
+  font-size: 12px;
+  color: #2c5f5d;
+  background: #eaf4f3;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.chapitre4-racine .pied {
+  text-align: center;
+  color: #657a78;
+  font-size: 13px;
+  margin-top: 28px;
+}
+
+/* ---------- Styles utilisés par les exemples du cours ---------- */
+.chapitre4-racine .exemple-rendu img {
+  margin: 0 8px 8px 0;
+  border-radius: 50%;
+  height: 90px;
+  width: 90px;
+  object-fit: cover;
+}
+
+/* Exemple 3 — props : Card et Avatar */
+.chapitre4-racine .card {
+  display: inline-block;
+  padding: 16px;
+  border: 1px solid #cadedb;
+  border-radius: 12px;
+  background: #f6fafa;
+}
+
+.chapitre4-racine .exemple-rendu .avatar {
+  margin: 0;
+  width: 100px;
+  height: 100px;
+}
+
+/* Exemple 4 — affichage conditionnel */
+.chapitre4-racine .item {
+  margin-bottom: 4px;
+}
+
+/* Exemple 5 — listes */
+.chapitre4-racine .exemple-rendu article ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chapitre4-racine .exemple-rendu article li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef4f3;
+}
+
+.chapitre4-racine .exemple-rendu article li img {
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  flex: none;
+}
+
+.chapitre4-racine .exemple-rendu article li p {
+  margin: 0;
+}
+
+.chapitre4-racine .exemple-rendu button {
+  background: #2c5f5d;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.chapitre4-racine .exemple-rendu button:hover {
+  background: #3f8a85;
+}
+
+/* Exemple 6 — schéma de l'arbre de rendu */
+.chapitre4-racine .arbre {
+  margin: 20px 0 0;
+  padding: 16px 18px;
+  border: 1px solid #cadedb;
+  border-radius: 12px;
+  background: #f6fafa;
+}
+
+.chapitre4-racine .arbre ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 28px;
+}
+
+.chapitre4-racine .arbre ul.arbre-racine {
+  padding-left: 0;
+}
+
+.chapitre4-racine .arbre li {
+  position: relative;
+  padding: 6px 0 0 18px;
+}
+
+.chapitre4-racine .arbre ul.arbre-racine > li {
+  padding-left: 0;
+}
+
+/* traits qui relient le parent à ses enfants */
+.chapitre4-racine .arbre li li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid #9fb8b5;
+}
+
+.chapitre4-racine .arbre li li:last-child::before {
+  bottom: auto;
+  height: 22px;
+}
+
+.chapitre4-racine .arbre li li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 14px;
+  border-top: 2px solid #9fb8b5;
+}
+
+.chapitre4-racine .noeud {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #3f8a85;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2c5f5d;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 14px;
+}
+
+.chapitre4-racine .noeud-racine {
+  background: #2c5f5d;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.chapitre4-racine .arbre figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #4a5e5c;
+}

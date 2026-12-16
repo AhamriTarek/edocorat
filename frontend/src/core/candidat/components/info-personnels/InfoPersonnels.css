@@ -1,0 +1,8 @@
+/* Port de src/app/core/candidat/components/info-personnels/info-personnels.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-cand-info-personnels] / [_nghost-cand-info-personnels] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+label[_ngcontent-cand-info-personnels] {
+    color:#06446d;
+    font-weight: 700;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}

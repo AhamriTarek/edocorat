@@ -1,0 +1,19 @@
+/* Port de src/app/public/components/header/header.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-pub-header] / [_nghost-pub-header] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+li[_ngcontent-pub-header] {
+    font-size: 13px;
+}
+
+li[_ngcontent-pub-header]:hover {
+
+   border: 1px dashed rgb(0, 119, 255);
+   
+}
+
+.text-color[_ngcontent-pub-header] {
+    color: #003556 !important;
+}
+
+
+

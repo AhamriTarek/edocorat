@@ -1,0 +1,8 @@
+/* Port de src/app/public/components/auth/candidat-login/candidat-login.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-pub-candidat-login] / [_nghost-pub-candidat-login] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+label[_ngcontent-pub-candidat-login] {
+
+    color:#003556;
+
+}

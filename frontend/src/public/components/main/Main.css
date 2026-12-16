@@ -1,0 +1,9 @@
+/* Port de src/app/public/components/main/main.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-pub-main] / [_nghost-pub-main] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+.bg[_ngcontent-pub-main] {
+    background-color: #f9f9fd;
+    
+    background-image: radial-gradient(#003556 0.5px, #f9f9fd 0.5px);
+    background-size: 10px 10px;
+}

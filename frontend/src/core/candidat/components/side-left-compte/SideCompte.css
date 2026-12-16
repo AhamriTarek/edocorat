@@ -1,0 +1,8 @@
+/* Port de src/app/core/candidat/components/side-left-compte/side-compte.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-cand-side-compte] / [_nghost-cand-side-compte] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+li.disabled[_ngcontent-cand-side-compte] {
+    cursor: not-allowed;
+    opacity: .7;
+    pointer-events: none;
+   }

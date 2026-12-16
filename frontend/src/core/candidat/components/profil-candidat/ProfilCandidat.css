@@ -1,0 +1,21 @@
+/* Port de src/app/core/candidat/components/profil-candidat/profil-candidat.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-cand-profil-candidat] / [_nghost-cand-profil-candidat] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+/*
+.img{
+    background:url('/assets/images/ced/doctorat.jpg') ;
+    background-size: cover ;
+    background-repeat: no-repeat;
+    background-position: center;
+}*/
+
+/* to be fixed*/
+
+.img2[_ngcontent-cand-profil-candidat] {
+    background:url('/assets/images/usmba-logo.png') ;
+    background-size:contain ;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 100%;
+    height: 100px;
+}

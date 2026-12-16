@@ -1,0 +1,46 @@
+/* Port de src/app/public/components/welcome/welcome.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-pub-welcome] / [_nghost-pub-welcome] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+
+.div1[_ngcontent-pub-welcome] {
+ 
+    position: sticky;
+    top: 0;
+}
+.div2[_ngcontent-pub-welcome] {
+    
+    position: relative;
+    top: 30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+img[_ngcontent-pub-welcome] {
+    filter: blur(6px);
+    -webkit-filter: blur(6px);
+    box-shadow: 50px;
+}
+.btn[_ngcontent-pub-welcome] {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    transition: .5s;
+}
+
+.btn-primary[_ngcontent-pub-welcome], .btn-secondary[_ngcontent-pub-welcome] {
+    color: #FFFFFF;
+    box-shadow: inset 0 0 0 50px transparent;
+}
+
+.btn-primary[_ngcontent-pub-welcome]:hover {
+    box-shadow: inset 0 0 0 0 var(--primary);
+}
+
+.btn-secondary[_ngcontent-pub-welcome]:hover {
+    box-shadow: inset 0 0 0 0 var(--secondary);
+}
+
+.text-color[_ngcontent-pub-welcome] {
+    color:#003556
+}
+
+

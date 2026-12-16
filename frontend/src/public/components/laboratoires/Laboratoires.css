@@ -1,0 +1,17 @@
+/* Port de src/app/public/components/laboratoires/laboratoires.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-pub-laboratoires] / [_nghost-pub-laboratoires] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+.text-color[_ngcontent-pub-laboratoires] {
+
+    color:#003556 !important;
+
+}
+
+.bg-color[_ngcontent-pub-laboratoires] {
+    background-color: #003556;
+    width: fit-content;
+    color:white;
+    text-align: start;
+    padding: 7px;
+    margin-right: 3px;
+}

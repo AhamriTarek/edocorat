@@ -1,0 +1,6 @@
+/* Port de src/app/public/components/details/details.component.css (Angular).
+   Même contenu ; sélecteurs suffixés par [_ngcontent-pub-details] / [_nghost-pub-details] pour reproduire
+   l'encapsulation CSS d'Angular (styles limités au template du composant). */
+.text-color[_ngcontent-pub-details] {
+    color : #003556 !important;
+}
