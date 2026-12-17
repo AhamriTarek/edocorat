@@ -20,21 +20,20 @@ export default function Connexion({ className, ...hostAttrs }) {
   const signIn = role => (USE_MOCK ? Promise.resolve({ idToken: `demo:${role}` }) : signInWithGoogle());
 
   const loginProf = (role = 'professeur') => {
-    setShowLoading(true);
     setShowProfAuthError(false);
     signIn(role)
       .then(authUser => {
-        if (authUser) {
-          loginProfessor(authUser.idToken)
-            .then(() => {
-              navigate('/professeur');
-            })
-            .catch(() => {
-              setShowProfAuthError(true);
-            });
-        }
-      })
-      .finally(() => setShowLoading(false));
+        if (!authUser) return;
+        setShowLoading(true);
+        return loginProfessor(authUser.idToken)
+          .then(() => {
+            navigate('/professeur');
+          })
+          .catch(() => {
+            setShowProfAuthError(true);
+          })
+          .finally(() => setShowLoading(false));
+      });
   };
   // Directeur de pôle / directeur de CED : aucun traitement dans l'Angular ; mode démo uniquement.
   const demoOnly = role => (USE_MOCK ? () => loginProf(role) : undefined);
