@@ -20,7 +20,7 @@ React (5173) ──JWT Bearer──▶  Spring Boot (8080)
 - **OAuth2 Google par ID token** (`NimbusGoogleIdTokenVerifier`) : signature RS256 via https://www.googleapis.com/oauth2/v3/certs,
   émetteur `accounts.google.com`/`https://accounts.google.com`, audience = `edoc.google.client-id`, expiration, `email_verified`.
   Aucun secret client n'est utilisé ni stocké. L'e-mail doit correspondre à un `Professeur` (via `auth_user.email`).
-- **Routes publiques** : `POST /api/token/`, `token/refresh/`, `confirm-email/`, `verify-token/`, `register/candidat/`, `verify-is-prof/`,
+- **Routes publiques** : `POST /api/token/`, `token/refresh/`, `verify-token/`, `register/candidat/`, `verify-is-prof/`,
   `login_scolarite/` (non implémentée), `request-password-reset/`, `PATCH perform-password-reset/`, `GET formation-doctorale/`,
   `get-base-config/`, `get-calendrier/`, `get_labo_candidat/`, `GET /media/photos/**`. Sur ces routes un en-tête `Authorization`
   (même expiré) est ignoré : c'est ce que fait l'intercepteur de l'interface lors du refresh.
@@ -57,9 +57,8 @@ Rôles : « — » = public, « auth » = tout utilisateur connecté. Les tests 
 | POST | `/api/token/refresh/` | — | `{refresh}` → `{access}` | refresh invalide/expiré → 401 | C, H |
 | GET | `/api/get-user-info/` | auth | → `{nom, prenom, email, pathPhoto, groups, misc}` | `groups` = rôles sans `ROLE_`, minuscules | C, P |
 | POST | `/api/verify-is-prof/` | — | `{token}` (ID token Google) → AuthProf `{email, nom, prenom, pathPhoto, groups, refresh, access, grade, nombreProposer, nombreEncadrer}` | jeton invalide 401 ; e-mail sans professeur 403 | P |
-| POST | `/api/confirm-email/` | — | `{email, nom, prenom, origin}` → `{}` | e-mail déjà utilisé 400 `email_exists` ; jeton 24 h ; mail console (lien limité au site de l'application) | C |
-| POST | `/api/verify-token/` | — | `{token}` → `{nom, prenom, email}` | invalide/expiré/utilisé → 400 ; marque l'inscription « vérifiée » | C |
-| POST | `/api/register/candidat/` | — | champs du formulaire (voir §3) → 201 | e-mail confirmé requis ; mot de passe ≥ 8 ; CNE/e-mail existants 409 `cne_exists`/`email_exists` ; crée `auth_user` (`{bcrypt}`, `ROLE_CANDIDAT`) + `Candidat` ; jeton à usage unique | C |
+| POST | `/api/verify-token/` | — | `{token}` → `{nom, prenom, email}` | valide un jeton de réinitialisation de mot de passe ; invalide/expiré/utilisé → 400 | C |
+| POST | `/api/register/candidat/` | — | champs du formulaire (voir §3) → 201 | aucune vérification d'e-mail ; nom, prénom et autres champs obligatoires ; mot de passe ≥ 8 ; CNE/e-mail existants 409 `cne_exists`/`email_exists` ; crée `auth_user` (`{bcrypt}`, `ROLE_CANDIDAT`) + `Candidat` | C |
 | POST | `/api/request-password-reset/` | — | `{email, redirectUrl}` → `{}` | réponse identique si le compte n'existe pas | C |
 | PATCH | `/api/perform-password-reset/` | — | `{password, token}` → `{}` | usage unique, 24 h, mot de passe ≥ 8 | C |
 | GET / PUT | `/api/candidat-info/` | candidat | Candidat / multipart (champs + `pathPhoto`, `pathCv`) | champs obligatoires non vidables ; CNE unique ; photo PNG/JPEG, CV PDF, 5 Mo | C |
@@ -102,7 +101,7 @@ Rôles : « — » = public, « auth » = tout utilisateur connecté. Les tests 
 | Inscription | `Inscription` (`professeur_inscription`) | |
 | Notification | `Notification` (`candidat_notification`) | `type` RESULTAT / COMMISSION |
 | Laboratoire | `Laboratoire` (`professeur_laboratoire`) | |
-| PreRegistration | `EmailToken` (`auth_email_token`) | inscription et réinitialisation |
+| Password reset | `EmailToken` (`auth_email_token`) | jetons de réinitialisation uniquement |
 | Config | `edoc.config.*` | |
 
 Rôles en base : `ROLE_CANDIDAT, ROLE_PROFESSEUR, ROLE_DIRECTEUR_LABO, ROLE_DIRECTEUR_CED, ROLE_DIRECTEUR_POLE, ROLE_DIRECTEUR_SCOLARITE` (+ `ROLE_ADMIN`, `ROLE_USER` existants).
@@ -131,8 +130,8 @@ en est membre) avec un candidat à examiner, 3 lignes de calendrier.
 
 - **Candidats démo** : `candidat1@demo.local`, `candidat2@demo.local` — mot de passe aléatoire affiché **une seule fois** dans les logs
   du backend à leur création (message « COMPTE DÉMO créé »). S'il est perdu : « mot de passe oublié » (lien dans `logs/mails.log`).
-- **Créer un compte candidat** : http://localhost:5173/home/candidat/pre-register → saisir e-mail, nom, prénom → ouvrir `logs/mails.log`,
-  copier le lien `…/home/candidat/register?token=…` → compléter le formulaire → connexion sur `/home/candidat/login`.
+- **Créer un compte candidat** : http://localhost:5173/home/candidat/pre-register → saisir e-mail, nom et prénom → compléter le formulaire
+  d'inscription sans étape de confirmation par e-mail → connexion sur `/home/candidat/login`.
 - **Professeur de test** : se connecter avec **<votre-gmail>** sur http://localhost:5173/home/connexion → bouton *Professeur*
   (invite Google ; sinon fenêtre avec le bouton Google). Prérequis dans la console Google Cloud : l'adresse est dans « Utilisateurs test » et
   `http://localhost:5173` figure dans les « Origines JavaScript autorisées » du client OAuth. Redirection vers `/professeur`.

@@ -16,7 +16,7 @@ import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.regex.Pattern;
 
-/** Création de compte candidat (confirm-email -> verify-token -> register) et mot de passe oublié. */
+/** Création de comptes candidats sans confirmation par e-mail et réinitialisation du mot de passe. */
 @Service
 public class AccountService {
     private static final Pattern EMAIL = Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
@@ -47,37 +47,16 @@ public class AccountService {
         return front + defaultPath;
     }
 
-    @Transactional
-    public void confirmEmail(Map<String, Object> body) {
-        String email = s(body.get("email")).toLowerCase(Locale.ROOT), nom = s(body.get("nom")), prenom = s(body.get("prenom"));
-        Map<String, String> errors = new LinkedHashMap<>();
-        if (!EMAIL.matcher(email).matches()) errors.put("email", "Adresse e-mail invalide.");
-        if (nom.isEmpty()) errors.put("nom", "Le nom est obligatoire.");
-        if (prenom.isEmpty()) errors.put("prenom", "Le prénom est obligatoire.");
-        if (!errors.isEmpty()) throw new ApiException(HttpStatus.BAD_REQUEST, "Données invalides.", "validation_error", errors);
-        if (users.existsByEmailIgnoreCase(email) || users.findByUsername(email) != null) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "Un compte existe déjà avec cet e-mail.", "email_exists");
-        }
-        EmailToken t = new EmailToken();
-        t.setToken(newToken()); t.setEmail(email); t.setNom(nom); t.setPrenom(prenom); t.setType(EmailToken.REGISTRATION);
-        t.setExpiresAt(LocalDateTime.now().plusHours(props.getTokenHours()));
-        tokens.save(t);
-        String link = safeBase(s(body.get("origin")), "/home/candidat/register") + "?token=" + t.getToken();
-        mail.send(email, "eDoctorat — confirmez votre adresse e-mail",
-                "Bonjour " + prenom + " " + nom + ",\nPour terminer la création de votre compte candidat, ouvrez ce lien (valable "
-                        + props.getTokenHours() + " h, usage unique) :\n" + link);
-    }
-
-    /** Renvoie {nom, prenom, email}. Pour une inscription, le jeton est marqué « vérifié ». */
+    /** Renvoie les informations du compte associé à un jeton de réinitialisation. */
     @Transactional
     public Map<String, Object> verifyToken(String token) {
-        EmailToken t = tokens.findByToken(token).filter(x -> !x.getUsed() && x.getExpiresAt().isAfter(LocalDateTime.now()))
+        EmailToken t = tokens.findByToken(token)
+                .filter(x -> EmailToken.RESET.equals(x.getType()) && !x.getUsed() && x.getExpiresAt().isAfter(LocalDateTime.now()))
                 .orElseThrow(() -> ApiException.badRequest("Jeton invalide ou expiré."));
-        if (EmailToken.REGISTRATION.equals(t.getType())) t.setVerified(true);
         return com.edocorat.edocorat.api.Dto.m("nom", t.getNom(), "prenom", t.getPrenom(), "email", t.getEmail());
     }
 
-    private static final List<String> REQUIRED = List.of("email", "password", "cne", "cin", "adresse", "villeDeNaissance", "ville", "dateDeNaissance", "pays");
+    private static final List<String> REQUIRED = List.of("email", "nom", "prenom", "password", "cne", "cin", "adresse", "villeDeNaissance", "ville", "dateDeNaissance", "pays");
 
     @Transactional
     public void registerCandidat(Map<String, Object> b) {
@@ -92,17 +71,14 @@ public class AccountService {
         }
         if (!errors.isEmpty()) throw new ApiException(HttpStatus.BAD_REQUEST, "Données invalides.", "validation_error", errors);
 
-        EmailToken t = tokens.findFirstByEmailIgnoreCaseAndTypeAndVerifiedTrueAndUsedFalseOrderByIdDesc(email, EmailToken.REGISTRATION)
-                .filter(x -> x.getExpiresAt().isAfter(LocalDateTime.now()))
-                .orElseThrow(() -> ApiException.badRequest("Adresse e-mail non confirmée : utilisez le lien reçu par e-mail."));
         if (users.existsByEmailIgnoreCase(email) || users.findByUsername(email) != null) throw ApiException.conflict("Un compte existe déjà avec cet e-mail.", "email_exists");
         String cne = s(b.get("cne"));
         if (candidats.existsByCne(cne)) throw ApiException.conflict("Un candidat existe déjà avec ce CNE.", "cne_exists");
 
         User u = new User();
         u.setUsername(email); u.setEmail(email);
-        u.setFirstName(s(b.get("prenom")).isEmpty() ? t.getPrenom() : s(b.get("prenom")));
-        u.setLastName(s(b.get("nom")).isEmpty() ? t.getNom() : s(b.get("nom")));
+        u.setFirstName(s(b.get("prenom")));
+        u.setLastName(s(b.get("nom")));
         u.setPassword(encoder.encode(password));
         u.setIsSuperuser(false); u.setIsStaff(false); u.setIsActive(true); u.setDateJoined(LocalDateTime.now());
         u.getRoles().add(role("ROLE_CANDIDAT"));
@@ -119,8 +95,6 @@ public class AccountService {
         c.setFonctionaire(false); c.setEtatDossier(0);
         c.setPays(findOrCreatePays(s(b.get("pays"))));
         candidats.save(c);
-        t.setUsed(true);
-        tokens.save(t);
     }
 
     public Pays findOrCreatePays(String nom) {

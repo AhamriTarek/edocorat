@@ -1,23 +1,21 @@
 // Port de src/app/public/components/auth/candidat-register/candidat-register.component.{ts,html,css} (Angular, CandidatRegisterComponent)
 // Sélecteur Angular : app-candidat-register — élément hôte reproduit ci-dessous.
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { clearCredentials } from '../../../../services/authService';
 import { getCountries } from '../../../../services/candidat/countriesService';
-import { registerCandidat, verifyToken } from '../../../../services/public/auth/registerService';
+import { clearRegistrationDraft, loadRegistrationDraft } from '../../../../services/public/auth/registrationDraft';
+import { registerCandidat } from '../../../../services/public/auth/registerService';
 import { FormControl, FormGroup, Validators, useFormGroup } from '../../../../shared/forms/ngForms';
 import { ng } from '../../../../utils/ng';
+import NgLink from '../../../../shared/router/NgLink';
 
 export default function CandidatRegister({ className, ...hostAttrs }) {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const token = searchParams.get('token');
   // constructeur : authService.clearCredentials()
   useState(() => clearCredentials());
-  const [isVerifyingToken, setIsVerifyingToken] = useState(!!token);
-  const [showTokenInvalid, setShowTokenInvalid] = useState(!token);
   const [showPasswordsMisMatch, setShowPasswordsMisMatch] = useState(false);
-  const [preRegData, setPreRegData] = useState(undefined);
+  const [preRegData] = useState(() => loadRegistrationDraft());
   const [showRegError, setShowRegError] = useState(false);
   const [isRegistering, setIsRegistering] = useState(false);
   const [_countries, setCountries] = useState(undefined);
@@ -41,24 +39,8 @@ export default function CandidatRegister({ className, ...hostAttrs }) {
     thandCap: new FormControl('aucune'),
   }));
 
-  // activeRoute.queryParams.subscribe(...) : vérification du jeton d'inscription
+  // Surveille la confirmation du mot de passe pendant toute l'inscription.
   useEffect(() => {
-    if (!token) return;
-    verifyToken(token).then(
-      data => {
-        setPreRegData(data);
-        setIsVerifyingToken(false); // complete
-      },
-      () => {
-        setShowTokenInvalid(true);
-        setIsVerifyingToken(false);
-      },
-    );
-  }, [token]);
-
-  // if (!this.showTokenInvalid) : abonnement aux changements de confPassword (seulement avec un jeton)
-  useEffect(() => {
-    if (!token) return undefined;
     const sub = form.controls['confPassword'].valueChanges.subscribe({
       next: value => {
         if (value !== form.controls['password'].value) {
@@ -69,7 +51,7 @@ export default function CandidatRegister({ className, ...hostAttrs }) {
       },
     });
     return () => sub.unsubscribe();
-  }, [form, token]);
+  }, [form]);
 
   // ngOnInit
   useEffect(() => {
@@ -102,6 +84,7 @@ export default function CandidatRegister({ className, ...hostAttrs }) {
     setIsRegistering(true);
     registerCandidat(payload)
       .then(() => {
+      clearRegistrationDraft();
         navigate('/home/candidat/login');
       })
       .catch(() => {
@@ -115,7 +98,7 @@ export default function CandidatRegister({ className, ...hostAttrs }) {
         <div className="row d-flex justify-content-center align-items-center h-100">
           <div className="col-lg-11 col-xl-11">
             <div className="card text-black p-3">
-              {(!isVerifyingToken && !showTokenInvalid) && (
+              {preRegData && (
                 <div>
                   <form onSubmit={($event) => { $event.preventDefault(); onSubmit() }} noValidate>
                     <div className="row mb-3">
@@ -312,18 +295,14 @@ export default function CandidatRegister({ className, ...hostAttrs }) {
                   )}
                 </div>
               )}
-              {(isVerifyingToken) && (
-                <div className="col-7 text-center m-auto p-3">
-                  <h5 className="text-primary">
-                    {" Veuillez patienter, vérification de vos informations de préinscription... "}
-                  </h5>
-                </div>
-              )}
-              {(showTokenInvalid) && (
+              {!preRegData && (
                 <div className="col-7 text-center m-auto">
                   <h4 className="text-light bg-danger p-3">
-                    {" Le jeton que nous avons reçu est invalide ou a expiré "}
+                    {" Commencez par saisir votre e-mail, votre nom et votre prénom pour poursuivre l'inscription. "}
                   </h4>
+                  <NgLink as="a" routerLink={"/home/candidat/pre-register"} className="btn btn-primary">
+                    {" Continuer l'inscription "}
+                  </NgLink>
                 </div>
               )}
             </div>

@@ -12,9 +12,6 @@ public class AccountController {
     private final AccountService accounts;
     public AccountController(AccountService accounts) { this.accounts = accounts; }
 
-    @PostMapping("/confirm-email/")
-    public Map<String, Object> confirmEmail(@RequestBody Map<String, Object> body) { accounts.confirmEmail(body); return Dto.m(); }
-
     @PostMapping("/verify-token/")
     public Map<String, Object> verifyToken(@RequestBody Map<String, Object> body) { return accounts.verifyToken(AuthController.str(body.get("token"))); }
 

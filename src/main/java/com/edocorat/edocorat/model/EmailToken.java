@@ -5,12 +5,11 @@ import lombok.*;
 import java.time.*;
 import java.util.*;
 
-/** Jeton à usage unique envoyé par e-mail : inscription d'un candidat ou réinitialisation du mot de passe. */
+/** Jeton à usage unique envoyé par e-mail pour la réinitialisation du mot de passe. */
 @Entity
 @Table(name = "auth_email_token")
 @Getter @Setter @NoArgsConstructor
 public class EmailToken {
-    public static final String REGISTRATION = "REGISTRATION";
     public static final String RESET = "RESET";
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
     @Column(nullable = false, unique = true, length = 100) private String token;

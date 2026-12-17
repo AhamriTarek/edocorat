@@ -3,7 +3,7 @@ import { API_URL } from '../../../config/env';
 import { clearCredentials } from '../../authService';
 import { http } from '../../http';
 
-/** POST api/verify-token/ { token } -> PreRegistration { nom, prenom, email } */
+/** POST api/verify-token/ { token } -> account details for password reset. */
 export function verifyToken(token) {
   return http.post(`${API_URL}/api/verify-token/`, { token });
 }

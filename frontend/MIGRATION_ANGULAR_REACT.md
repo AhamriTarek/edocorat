@@ -45,7 +45,7 @@ Les modules métier (`CoreModule`) sont importés avant `AppRoutingModule` : leu
 | `/home/connexion` | Container > Connexion | `Container` > `Connexion` | — | 1 |
 | `/home/candidat/login` | CandidatAuth > CandidatLogin | idem | — | 1 |
 | `/home/candidat/pre-register` | CandidatAuth > CandidatPreRegister | idem | — | 1 |
-| `/home/candidat/register?token=` | CandidatAuth > CandidatRegister | idem | — | 1 |
+| `/home/candidat/register` | CandidatAuth > CandidatRegister | idem | — | 1 |
 | `/home/candidat/recover_password` | CandidatAuth > CandidatRecovery | idem | — | 1 |
 | `/home/candidat/perform-reset?token=` | CandidatAuth > ResetPassword | idem | — | 1 |
 | `/home/scolarite/login` | ScolariteAuth > ScolariteLogin | idem | — | 1 |
@@ -193,8 +193,8 @@ URL = `VITE_API_URL` + chemin. La colonne « Phase » indique la phase où le se
 | public/services/http.service | services/public/httpService.js | GET `/api/formation-doctorale/` ; GET `/api/get_labo_candidat/` ; GET `/calendrierDoctorant/`, `/calendrierProfesseur/` (inutilisés) | P1 |
 | public/services/calendar.service | services/public/calendarService.js | GET `/api/get-calendrier/` | P1 |
 | public/services/auth/password-recovery.service | services/public/auth/passwordRecoveryService.js | POST `/api/request-password-reset/` ; PATCH `/api/perform-password-reset/` | P1 |
-| public/services/auth/pre-register.service | services/public/auth/preRegisterService.js | POST `/api/confirm-email/` | P1 |
-| public/services/auth/register.service | services/public/auth/registerService.js | POST `/api/verify-token/` ; POST `/api/register/candidat/` | P1 |
+| public/services/auth/pre-register.service | services/public/auth/registrationDraft.js | brouillon local de pré-inscription, sans vérification d'e-mail | P1 |
+| public/services/auth/register.service | services/public/auth/registerService.js | POST `/api/register/candidat/` | P1 |
 | core/candidat/services/countries.service | services/candidat/countriesService.js | GET `https://countriesnow.space/api/v0.1/countries` (API externe) | P1 |
 | core/candidat/services/candidat.service | services/candidat/candidatService.js | GET/PUT `/api/candidat-info/` ; GET `/api/get-candidat-profile/{id}` ; GET `/api/get-base-config/` | 2 |
 | core/candidat/services/candidat-parcours.service | services/candidat/candidatParcoursService.js | GET/POST `/api/candidat-parcours/` ; PATCH/DELETE `/api/candidat-parcours/{id}/` | 2 |
@@ -255,7 +255,7 @@ Pas de jQuery, bootstrap-select ni react-bootstrap pour l'instant.
 - `npm run lint` : 0 erreur, 0 avertissement. `npm run build` : OK.
 - 10 routes publiques ouvertes dans Edge headless : aucune erreur console ; texte identique à la référence Angular (build `dist.zip` servi sur le port 4200), sauf `/home/infos` où React affiche les données de démonstration (l’Angular reste sur « loading » faute de backend). Captures côte à côte : `%TEMP%\edoc-compare\`.
 - Langues fr / ar / eng / ce : le menu change et revient en fr.
-- Formulaires : validation (bouton désactivé tant que le formulaire est invalide), connexion candidat → `/candidat`, scolarité → `/scolarite`, pré-inscription → message de confirmation.
+- Formulaires : validation (bouton désactivé tant que le formulaire est invalide), connexion candidat → `/candidat`, scolarité → `/scolarite`, pré-inscription → formulaire complet sans confirmation d'e-mail.
 - `/`, `/home` → `/home/infos` ; `/chapitre4` et `/chapitre4/exemples` fonctionnent.
 
 ### Phase 2 (espace candidat) — VÉRIFIÉ
@@ -308,8 +308,8 @@ Scripts Playwright (Edge headless) dans `%TEMP%\edoc-tools\` (phase1.cjs … pha
 
 Le backend actuel n'expose que `/test/*` et la page `/home`. Il faudra (format Django REST / JWT attendu par le front,
 voir la table des services ci-dessus pour chaque méthode et URL) : authentification (`/api/token/`, `/api/token/refresh/`,
-`/api/get-user-info/`, `/api/login_scolarite/`, `/api/verify-is-prof/`), inscription (`/api/confirm-email/`, `/api/verify-token/`,
-`/api/register/candidat/`, `/api/request-password-reset/`, `/api/perform-password-reset/`), données publiques
+`/api/get-user-info/`, `/api/login_scolarite/`, `/api/verify-is-prof/`), inscription (`/api/register/candidat/`,
+`/api/verify-token/` pour la réinitialisation, `/api/request-password-reset/`, `/api/perform-password-reset/`), données publiques
 (`/api/get-calendrier/`, `/api/formation-doctorale/`, `/api/get_labo_candidat/`), puis les endpoints des espaces candidat,
 professeur, labo, CED, pôle et scolarité listés ci-dessus. Réponses paginées au format `{count, next, previous, results}`,
 CORS autorisant `http://localhost:5173`. Ne pas coder ces endpoints maintenant.

@@ -30,7 +30,6 @@ export default [
   ['POST', '/api/login_scolarite/', () => ({ ...tokensFor('scolarite'), ...userInfo('scolarite') })],
   ['POST', '/api/verify-is-prof/', ({ body }) => authProf(body?.token)],
   // --- inscription / mot de passe
-  ['POST', '/api/confirm-email/', () => ({})],
   ['POST', '/api/verify-token/', () => ({ nom: 'Démo', prenom: 'Candidat', email: 'candidat.demo@example.com' })],
   ['POST', '/api/register/candidat/', () => ({})],
   ['POST', '/api/request-password-reset/', () => ({})],

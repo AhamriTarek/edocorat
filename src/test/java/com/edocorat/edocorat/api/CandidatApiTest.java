@@ -22,19 +22,14 @@ class CandidatApiTest extends ApiTestBase {
     }
 
     @Test
-    void inscriptionComplete_puisConnexionJwt() throws Exception {
+    void inscriptionComplete_sansConfirmationEmail_puisConnexionJwt() throws Exception {
         String email = uniq("nouveau") + "@test.local";
-        mvc.perform(post("/api/confirm-email/").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"email\":\"" + email + "\",\"nom\":\"Test\",\"prenom\":\"Candidat\",\"origin\":\"http://localhost:5173/home/candidat/register\"}"))
-                .andExpect(status().isOk());
-        String token = tokens.findAll().stream().filter(t -> t.getEmail().equals(email)).findFirst().orElseThrow().getToken();
-        mvc.perform(post("/api/verify-token/").contentType(MediaType.APPLICATION_JSON).content("{\"token\":\"" + token + "\"}"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.email").value(email)).andExpect(jsonPath("$.nom").value("Test"));
         mvc.perform(post("/api/register/candidat/").contentType(MediaType.APPLICATION_JSON).content(registerBody(email, uniq("CNE"))))
                 .andExpect(status().isCreated());
-        // le jeton est à usage unique : une seconde inscription est refusée
+        assertTrue(tokens.findAll().stream().noneMatch(t -> t.getEmail().equals(email)));
+        // Une seconde inscription avec la même adresse est refusée même sans confirmation par e-mail.
         mvc.perform(post("/api/register/candidat/").contentType(MediaType.APPLICATION_JSON).content(registerBody(email, uniq("CNE"))))
-                .andExpect(status().is4xxClientError());
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("email_exists"));
 
         MvcResult r = mvc.perform(post("/api/token/").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"username\":\"" + email + "\",\"password\":\"motdepasse1\"}")).andExpect(status().isOk())
@@ -52,23 +47,11 @@ class CandidatApiTest extends ApiTestBase {
     }
 
     @Test
-    void emailDejaUtilise_refuse() throws Exception {
-        String email = uniq("existant") + "@test.local";
-        makeCandidat(email);
-        mvc.perform(post("/api/confirm-email/").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"email\":\"" + email + "\",\"nom\":\"T\",\"prenom\":\"T\"}"))
-                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("email_exists"));
-    }
-
-    @Test
-    void registre_sansEmailConfirme_refuse_etCneExistant_409() throws Exception {
+    void registre_sansConfirmationEmail_accepte_etCneExistant_409() throws Exception {
         mvc.perform(post("/api/register/candidat/").contentType(MediaType.APPLICATION_JSON).content(registerBody(uniq("x") + "@test.local", uniq("CNE"))))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isCreated());
         Candidat existant = makeCandidat(uniq("c") + "@test.local");
         String email = uniq("y") + "@test.local";
-        mvc.perform(post("/api/confirm-email/").contentType(MediaType.APPLICATION_JSON).content("{\"email\":\"" + email + "\",\"nom\":\"T\",\"prenom\":\"T\"}")).andExpect(status().isOk());
-        String token = tokens.findAll().stream().filter(t -> t.getEmail().equals(email)).findFirst().orElseThrow().getToken();
-        mvc.perform(post("/api/verify-token/").contentType(MediaType.APPLICATION_JSON).content("{\"token\":\"" + token + "\"}")).andExpect(status().isOk());
         mvc.perform(post("/api/register/candidat/").contentType(MediaType.APPLICATION_JSON).content(registerBody(email, existant.getCne())))
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("cne_exists"));
     }

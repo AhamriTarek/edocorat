@@ -40,7 +40,7 @@ public class ApiSecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/api/token/", "/api/token/refresh/", "/api/confirm-email/", "/api/verify-token/",
+                .requestMatchers("/api/token/", "/api/token/refresh/", "/api/verify-token/",
                         "/api/register/candidat/", "/api/verify-is-prof/", "/api/login_scolarite/",
                         "/api/request-password-reset/", "/api/perform-password-reset/").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/formation-doctorale/", "/api/get-base-config/",
@@ -59,7 +59,7 @@ public class ApiSecurityConfig {
 
     private static final org.springframework.security.oauth2.server.resource.web.BearerTokenResolver DEFAULT_RESOLVER =
             new org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver();
-    private static final java.util.Set<String> PUBLIC_PATHS = java.util.Set.of("/api/token/", "/api/token/refresh/", "/api/confirm-email/",
+    private static final java.util.Set<String> PUBLIC_PATHS = java.util.Set.of("/api/token/", "/api/token/refresh/",
             "/api/verify-token/", "/api/register/candidat/", "/api/verify-is-prof/", "/api/login_scolarite/", "/api/request-password-reset/",
             "/api/perform-password-reset/");
     private static final java.util.Set<String> PUBLIC_GET_PATHS = java.util.Set.of("/api/formation-doctorale/", "/api/get-base-config/",
