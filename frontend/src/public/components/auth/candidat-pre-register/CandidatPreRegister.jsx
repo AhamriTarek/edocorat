@@ -54,7 +54,7 @@ export default function CandidatPreRegister({ className, ...hostAttrs }) {
             <input className="form-control" type="text" name="prenom" {...form.bind("prenom", { type: "text" })} id="prenom" placeholder="Prenom" />
           </div>
           <div className="col-5 m-auto form-group mt-3">
-            <input className="btn btn-outline-primary" type="submit" value="Continuer" disabled={!form.valid} />
+            <input className="btn btn-outline-primary" type="submit" value="Continuer l'inscription" disabled={!form.valid} />
           </div>
         </div>
       </form>
