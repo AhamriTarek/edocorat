@@ -15,7 +15,11 @@ src/main/java/com/edocorat/edocorat/
   service/      logique métier (candidatures, sujets, PV PDF, mails, Google)
   model/ repository/   entités JPA et accès aux données
 src/test/       tests JUnit (H2 en mémoire)
-frontend/       application React (src/, MIGRATION_ANGULAR_REACT.md)
+frontend/       application React (MIGRATION_ANGULAR_REACT.md)
+  src/public/            pages publiques, création de compte, connexion
+  src/core/candidat/     layout/, 1-informations-personnelles/, 2-parcours/, 3-postuler/, 4-notifications/
+  src/core/professeur/   layout/, 1-sujets/, 2-candidats/, 3-commissions/, 4-inscriptions/
+  src/services/          appels HTTP (JWT, Google), src/mocks/ mode démo
 docs/           API_EDOCTORAT.md (endpoints, architecture, procédure de test)
 secrets.properties.example   modèle de configuration locale
 ```

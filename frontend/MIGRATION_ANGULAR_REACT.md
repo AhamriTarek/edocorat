@@ -4,6 +4,10 @@ Document de suivi. Si la session s'arrête, reprendre à la première phase dont
 **VÉRIFIÉ** (section « Avancement »). Source de référence : `frontend-edoctorat-master` (Angular 13,
 lue en lecture seule ; fournie dans `D:\TPS BACHELOR\JAVA2E\frontend-edoctorat-master 2.zip`).
 
+## Réorganisation des dossiers candidat et professeur
+
+Les dossiers `core/candidat` et `core/professeur` sont rangés par fonctionnalité de la spécification (`layout/`, `1-…`, `2-…`, …). Voir leur `README.md`. Renommage : `Sujers.jsx/.css` → `Sujets.jsx/.css` (le composant garde le nom `Sujers`). Aucun changement de comportement.
+
 ## Avancement
 
 | Phase | Périmètre | Statut |
@@ -111,42 +115,42 @@ Chaque composant React a son `.css` à côté (même contenu que le `.component.
 | 25 | OffsetpaginationComponent | `app-offsetpagination` | shared/components/offsetpagination/offsetpagination | shared/components/offsetpagination/Offsetpagination.jsx | 1 | choisir-sujets, directeur-ced-candidat, directeur-ced-resultat, directeur-ced-sujet, candidats, commissions, preselection, resultats, sujets, pole-candidat, pole-commission, pole-inscription, pole-sujet, prof-candidat, prof-inscrits, prof-resultat, candidats | VÉRIFIÉ |
 | 26 | PageNotFoundComponent | `app-page-not-found` | shared/components/page-not-found/page-not-found | shared/components/page-not-found/PageNotFound.jsx | 1 | route | VÉRIFIÉ |
 | 27 | SearchComponent | `[app-search]` | shared/components/search/search | shared/components/search/Search.jsx | 1 | — | VÉRIFIÉ |
-| 28 | BacComponent | `[app-bac]` | core/candidat/components/bac/bac | core/candidat/components/bac/Bac.jsx | 2 | route | VÉRIFIÉ |
-| 29 | BtsComponent | `[app-bts]` | core/candidat/components/bts/bts | core/candidat/components/bts/Bts.jsx | 2 | route | VÉRIFIÉ |
-| 30 | CIngenieurComponent | `[app-c-ingenieur]` | core/candidat/components/c-ingenieur/c-ingenieur | core/candidat/components/c-ingenieur/CIngenieur.jsx | 2 | route | VÉRIFIÉ |
-| 31 | CandidatMainComponent | `app-candidat-main` | core/candidat/components/candidat-main/candidat-main | core/candidat/components/candidat-main/CandidatMain.jsx | 2 | — | VÉRIFIÉ |
-| 32 | ParcoursComponent | `[app-parcours]` | core/candidat/components/candidat-mini-header/parcours | core/candidat/components/candidat-mini-header/Parcours.jsx | 2 | route | VÉRIFIÉ |
-| 33 | CandidatParcoursComponent | `[app-candidat-parcours]` | core/candidat/components/candidat-parcours/parcours | core/candidat/components/candidat-parcours/CandidatParcours.jsx | 2 | — | VÉRIFIÉ |
-| 34 | CandidatComponent | `[app-candidat]` | core/candidat/components/candidat | core/candidat/components/Candidat.jsx | 2 | app | VÉRIFIÉ |
-| 35 | ChoisirSujetsComponent | `[app-choisir-sujets]` | core/candidat/components/choisir-sujets/choisir-sujets | core/candidat/components/choisir-sujets/ChoisirSujets.jsx | 2 | postuler | VÉRIFIÉ |
-| 36 | ContainerComponent | `[app-container]` | core/candidat/components/container/container | core/candidat/components/container/Container.jsx | 2 | route, candidat, main-prof, main-scolarite, home | VÉRIFIÉ |
-| 37 | DemandeInscriptionComponent | `app-demande-inscription` | core/candidat/components/demande-inscription/demande-inscription | core/candidat/components/demande-inscription/DemandeInscription.jsx | 2 | route | VÉRIFIÉ |
-| 38 | DeugComponent | `[app-deug]` | core/candidat/components/deug/deug | core/candidat/components/deug/Deug.jsx | 2 | route | VÉRIFIÉ |
-| 39 | DeustComponent | `[app-deust]` | core/candidat/components/deust/deust | core/candidat/components/deust/Deust.jsx | 2 | route | VÉRIFIÉ |
-| 40 | DoctoratMedecineComponent | `[app-doctorat-medecine]` | core/candidat/components/doctorat-medecine/doctorat-medecine | core/candidat/components/doctorat-medecine/DoctoratMedecine.jsx | 2 | route | VÉRIFIÉ |
-| 41 | DtsComponent | `[app-dts]` | core/candidat/components/dts/dts | core/candidat/components/dts/Dts.jsx | 2 | route | VÉRIFIÉ |
-| 42 | DutComponent | `[app-dut]` | core/candidat/components/dut/dut | core/candidat/components/dut/Dut.jsx | 2 | route | VÉRIFIÉ |
-| 43 | HeaderItemComponent | `[app-header-item]` | core/candidat/components/header-candidat-item/header-item | core/candidat/components/header-candidat-item/HeaderItem.jsx | 2 | container | VÉRIFIÉ |
-| 44 | InfoPersonnelsComponent | `app-info-personnels` | core/candidat/components/info-personnels/info-personnels | core/candidat/components/info-personnels/InfoPersonnels.jsx | 2 | route | VÉRIFIÉ |
-| 45 | LicenceProComponent | `[app-licence-pro]` | core/candidat/components/licence-pro/licence-pro | core/candidat/components/licence-pro/LicencePro.jsx | 2 | route | VÉRIFIÉ |
-| 46 | LicenceComponent | `[app-licence]` | core/candidat/components/licence/licence | core/candidat/components/licence/Licence.jsx | 2 | route | VÉRIFIÉ |
-| 47 | MasterProComponent | `[app-master-pro]` | core/candidat/components/master-pro/master-pro | core/candidat/components/master-pro/MasterPro.jsx | 2 | route | VÉRIFIÉ |
-| 48 | MasterStComponent | `[app-master-st]` | core/candidat/components/master-st/master-st | core/candidat/components/master-st/MasterSt.jsx | 2 | route | VÉRIFIÉ |
-| 49 | MasterComponent | `[app-master]` | core/candidat/components/master/master | core/candidat/components/master/Master.jsx | 2 | route | VÉRIFIÉ |
-| 50 | NotificationsComponent | `app-notifications` | core/candidat/components/notifications/notifications | core/candidat/components/notifications/Notifications.jsx | 2 | route | VÉRIFIÉ |
-| 51 | PostulerComponent | `app-postuler` | core/candidat/components/postuler/postuler | core/candidat/components/postuler/Postuler.jsx | 2 | route | VÉRIFIÉ |
-| 52 | ProfilCandidatComponent | `app-profil-candidat` | core/candidat/components/profil-candidat/profil-candidat | core/candidat/components/profil-candidat/ProfilCandidat.jsx | 2 | route | VÉRIFIÉ |
-| 53 | SideCompteComponent | `[app-side-compte]` | core/candidat/components/side-left-compte/side-compte | core/candidat/components/side-left-compte/SideCompte.jsx | 2 | container | VÉRIFIÉ |
-| 54 | SujersComponent | `[app-sujers]` | core/candidat/components/sujets/sujers | core/candidat/components/sujets/Sujers.jsx | 2 | route | VÉRIFIÉ |
-| 55 | ContainerComponent | `[app-container]` | core/professeur/components/container/container | core/professeur/components/container/Container.jsx | 3 | route, candidat, main-prof, main-scolarite, home | VÉRIFIÉ |
-| 56 | HeaderProfComponent | `[app-header-prof]` | core/professeur/components/header/header-prof | core/professeur/components/header/HeaderProf.jsx | 3 | container | VÉRIFIÉ |
-| 57 | MainProfComponent | `[app-main-prof]` | core/professeur/components/main-prof/main-prof | core/professeur/components/main-prof/MainProf.jsx | 3 | route | VÉRIFIÉ |
-| 58 | OptionsComponent | `[app-options]` | core/professeur/components/options/options | core/professeur/components/options/Options.jsx | 3 | main-labo, container | VÉRIFIÉ |
-| 59 | ProfCandidatComponent | `app-prof-candidat` | core/professeur/components/prof-candidat/prof-candidat | core/professeur/components/prof-candidat/ProfCandidat.jsx | 3 | route | VÉRIFIÉ |
-| 60 | ProfCommissionComponent | `[app-prof-commission]` | core/professeur/components/prof-commission/prof-commission | core/professeur/components/prof-commission/ProfCommission.jsx | 3 | route | VÉRIFIÉ |
-| 61 | ProfInscritsComponent | `app-prof-inscrits` | core/professeur/components/prof-inscrits/prof-inscrits | core/professeur/components/prof-inscrits/ProfInscrits.jsx | 3 | route | VÉRIFIÉ |
-| 62 | ProfResultatComponent | `[app-prof-resultat]` | core/professeur/components/prof-resultat/prof-resultat | core/professeur/components/prof-resultat/ProfResultat.jsx | 3 | route | VÉRIFIÉ |
-| 63 | ProfSujetComponent | `[app-prof-sujet]` | core/professeur/components/prof-sujet/prof-sujet | core/professeur/components/prof-sujet/ProfSujet.jsx | 3 | route | VÉRIFIÉ |
+| 28 | BacComponent | `[app-bac]` | core/candidat/components/bac/bac | core/candidat/2-parcours/diplomes/Bac.jsx | 2 | route | VÉRIFIÉ |
+| 29 | BtsComponent | `[app-bts]` | core/candidat/components/bts/bts | core/candidat/2-parcours/diplomes/Bts.jsx | 2 | route | VÉRIFIÉ |
+| 30 | CIngenieurComponent | `[app-c-ingenieur]` | core/candidat/components/c-ingenieur/c-ingenieur | core/candidat/2-parcours/diplomes/CIngenieur.jsx | 2 | route | VÉRIFIÉ |
+| 31 | CandidatMainComponent | `app-candidat-main` | core/candidat/components/candidat-main/candidat-main | core/candidat/layout/CandidatMain.jsx | 2 | — | VÉRIFIÉ |
+| 32 | ParcoursComponent | `[app-parcours]` | core/candidat/components/candidat-mini-header/parcours | core/candidat/layout/Parcours.jsx | 2 | route | VÉRIFIÉ |
+| 33 | CandidatParcoursComponent | `[app-candidat-parcours]` | core/candidat/components/candidat-parcours/parcours | core/candidat/2-parcours/CandidatParcours.jsx | 2 | — | VÉRIFIÉ |
+| 34 | CandidatComponent | `[app-candidat]` | core/candidat/components/candidat | core/candidat/layout/Candidat.jsx | 2 | app | VÉRIFIÉ |
+| 35 | ChoisirSujetsComponent | `[app-choisir-sujets]` | core/candidat/components/choisir-sujets/choisir-sujets | core/candidat/3-postuler/ChoisirSujets.jsx | 2 | postuler | VÉRIFIÉ |
+| 36 | ContainerComponent | `[app-container]` | core/candidat/components/container/container | core/candidat/layout/Container.jsx | 2 | route, candidat, main-prof, main-scolarite, home | VÉRIFIÉ |
+| 37 | DemandeInscriptionComponent | `app-demande-inscription` | core/candidat/components/demande-inscription/demande-inscription | core/candidat/4-notifications/DemandeInscription.jsx | 2 | route | VÉRIFIÉ |
+| 38 | DeugComponent | `[app-deug]` | core/candidat/components/deug/deug | core/candidat/2-parcours/diplomes/Deug.jsx | 2 | route | VÉRIFIÉ |
+| 39 | DeustComponent | `[app-deust]` | core/candidat/components/deust/deust | core/candidat/2-parcours/diplomes/Deust.jsx | 2 | route | VÉRIFIÉ |
+| 40 | DoctoratMedecineComponent | `[app-doctorat-medecine]` | core/candidat/components/doctorat-medecine/doctorat-medecine | core/candidat/2-parcours/diplomes/DoctoratMedecine.jsx | 2 | route | VÉRIFIÉ |
+| 41 | DtsComponent | `[app-dts]` | core/candidat/components/dts/dts | core/candidat/2-parcours/diplomes/Dts.jsx | 2 | route | VÉRIFIÉ |
+| 42 | DutComponent | `[app-dut]` | core/candidat/components/dut/dut | core/candidat/2-parcours/diplomes/Dut.jsx | 2 | route | VÉRIFIÉ |
+| 43 | HeaderItemComponent | `[app-header-item]` | core/candidat/components/header-candidat-item/header-item | core/candidat/layout/HeaderItem.jsx | 2 | container | VÉRIFIÉ |
+| 44 | InfoPersonnelsComponent | `app-info-personnels` | core/candidat/components/info-personnels/info-personnels | core/candidat/1-informations-personnelles/InfoPersonnels.jsx | 2 | route | VÉRIFIÉ |
+| 45 | LicenceProComponent | `[app-licence-pro]` | core/candidat/components/licence-pro/licence-pro | core/candidat/2-parcours/diplomes/LicencePro.jsx | 2 | route | VÉRIFIÉ |
+| 46 | LicenceComponent | `[app-licence]` | core/candidat/components/licence/licence | core/candidat/2-parcours/diplomes/Licence.jsx | 2 | route | VÉRIFIÉ |
+| 47 | MasterProComponent | `[app-master-pro]` | core/candidat/components/master-pro/master-pro | core/candidat/2-parcours/diplomes/MasterPro.jsx | 2 | route | VÉRIFIÉ |
+| 48 | MasterStComponent | `[app-master-st]` | core/candidat/components/master-st/master-st | core/candidat/2-parcours/diplomes/MasterSt.jsx | 2 | route | VÉRIFIÉ |
+| 49 | MasterComponent | `[app-master]` | core/candidat/components/master/master | core/candidat/2-parcours/diplomes/Master.jsx | 2 | route | VÉRIFIÉ |
+| 50 | NotificationsComponent | `app-notifications` | core/candidat/components/notifications/notifications | core/candidat/4-notifications/Notifications.jsx | 2 | route | VÉRIFIÉ |
+| 51 | PostulerComponent | `app-postuler` | core/candidat/components/postuler/postuler | core/candidat/3-postuler/Postuler.jsx | 2 | route | VÉRIFIÉ |
+| 52 | ProfilCandidatComponent | `app-profil-candidat` | core/candidat/components/profil-candidat/profil-candidat | core/candidat/1-informations-personnelles/ProfilCandidat.jsx | 2 | route | VÉRIFIÉ |
+| 53 | SideCompteComponent | `[app-side-compte]` | core/candidat/components/side-left-compte/side-compte | core/candidat/layout/SideCompte.jsx | 2 | container | VÉRIFIÉ |
+| 54 | SujersComponent | `[app-sujers]` | core/candidat/components/sujets/sujers | core/candidat/3-postuler/Sujets.jsx | 2 | route | VÉRIFIÉ |
+| 55 | ContainerComponent | `[app-container]` | core/professeur/components/container/container | core/professeur/layout/Container.jsx | 3 | route, candidat, main-prof, main-scolarite, home | VÉRIFIÉ |
+| 56 | HeaderProfComponent | `[app-header-prof]` | core/professeur/components/header/header-prof | core/professeur/layout/HeaderProf.jsx | 3 | container | VÉRIFIÉ |
+| 57 | MainProfComponent | `[app-main-prof]` | core/professeur/components/main-prof/main-prof | core/professeur/layout/MainProf.jsx | 3 | route | VÉRIFIÉ |
+| 58 | OptionsComponent | `[app-options]` | core/professeur/components/options/options | core/professeur/layout/Options.jsx | 3 | main-labo, container | VÉRIFIÉ |
+| 59 | ProfCandidatComponent | `app-prof-candidat` | core/professeur/components/prof-candidat/prof-candidat | core/professeur/2-candidats/ProfCandidat.jsx | 3 | route | VÉRIFIÉ |
+| 60 | ProfCommissionComponent | `[app-prof-commission]` | core/professeur/components/prof-commission/prof-commission | core/professeur/3-commissions/ProfCommission.jsx | 3 | route | VÉRIFIÉ |
+| 61 | ProfInscritsComponent | `app-prof-inscrits` | core/professeur/components/prof-inscrits/prof-inscrits | core/professeur/4-inscriptions/ProfInscrits.jsx | 3 | route | VÉRIFIÉ |
+| 62 | ProfResultatComponent | `[app-prof-resultat]` | core/professeur/components/prof-resultat/prof-resultat | core/professeur/3-commissions/ProfResultat.jsx | 3 | route | VÉRIFIÉ |
+| 63 | ProfSujetComponent | `[app-prof-sujet]` | core/professeur/components/prof-sujet/prof-sujet | core/professeur/1-sujets/ProfSujet.jsx | 3 | route | VÉRIFIÉ |
 | 64 | DirecteurCedCandidatComponent | `[app-directeur-ced-candidat]` | core/directeur-ced/components/directeur-ced-candidat/directeur-ced-candidat | core/directeur-ced/components/directeur-ced-candidat/DirecteurCedCandidat.jsx | 4 | route | VÉRIFIÉ |
 | 65 | DirecteurCedCommissionComponent | `[app-directeur-ced-commission]` | core/directeur-ced/components/directeur-ced-commission/directeur-ced-commission | core/directeur-ced/components/directeur-ced-commission/DirecteurCedCommission.jsx | 4 | route | VÉRIFIÉ |
 | 66 | DirecteurCedHeaderComponent | `[app-directeur-ced-header]` | core/directeur-ced/components/directeur-ced-header/directeur-ced-header | core/directeur-ced/components/directeur-ced-header/DirecteurCedHeader.jsx | 4 | principale-ced | VÉRIFIÉ |

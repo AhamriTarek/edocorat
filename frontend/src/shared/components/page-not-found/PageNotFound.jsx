@@ -1,6 +1,6 @@
 // Port de src/app/shared/components/page-not-found/page-not-found.component.{ts,html,css} (Angular, PageNotFoundComponent)
 // Sélecteur Angular : app-page-not-found — élément hôte reproduit ci-dessous.
-import NgLink from '../../../shared/router/NgLink';
+import NgLink from '../../router/NgLink';
 
 export default function PageNotFound({ className, ...hostAttrs }) {
 

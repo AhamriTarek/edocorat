@@ -18,7 +18,7 @@ import PageNotFound from './shared/components/page-not-found/PageNotFound';
 
 const PublicSpace = lazy(() => import('./routes/PublicSpace'));
 const CandidatSpace = lazy(() => import('./routes/CandidatSpace'));
-const ProfilCandidat = lazy(() => import('./core/candidat/components/profil-candidat/ProfilCandidat'));
+const ProfilCandidat = lazy(() => import('./core/candidat/1-informations-personnelles/ProfilCandidat'));
 const ProfesseurSpace = lazy(() => import('./routes/ProfesseurSpace'));
 const LaboSpace = lazy(() => import('./routes/LaboSpace'));
 const PoleSpace = lazy(() => import('./routes/PoleSpace'));
