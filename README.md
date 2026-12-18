@@ -1,6 +1,6 @@
 # eDoctorat
 
-Plateforme de gestion des candidatures au doctorat — USMBA, EST Fès, filière GL (Génie Logiciel)..
+Plateforme de gestion des candidatures au doctorat — USMBA, EST Fès, filière GL (Génie Logiciel).
 
 - **Backend** : Spring Boot 4, Spring Security 7 (JWT + connexion Google par ID token), JPA/Hibernate, MySQL **ou** PostgreSQL.
 - **Frontend** : React 19 + Vite (migration de l'interface Angular d'origine), dans `frontend/`.
